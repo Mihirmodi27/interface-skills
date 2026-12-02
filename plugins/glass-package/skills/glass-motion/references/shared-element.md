@@ -119,7 +119,7 @@ When an item can also be *active* (the current route), the states mustn't fight.
 ```tsx
 isActive
   ? `text-gray-1000 ${dockHover ? "" : "bg-highlight shadow-[0_2px_2px_rgba(0,0,0,0.04)]"}`
-  : "text-gray-600 hover:text-gray-1000"
+  : "text-quiet hover:text-gray-1000"
 ```
 
 A static and a sliding highlight at once make the selection ambiguous; ceding the surface while the pointer is present resolves it, and the active item keeps its text colour so you never lose your place.

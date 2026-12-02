@@ -72,13 +72,17 @@ A dark-mode border is lighter than its surface, so a black-based one would *disa
 One accent, for the focus ring only: in a monochrome interface colour *is* attention, so spend it where the keyboard is. Links stay monochrome; blue ones read as unstyled defaults and dull a blue ring.
 
 ```css
-:focus-visible {
-  outline: 2px solid var(--color-blue-700);
-  outline-offset: 2px;
-  border-radius: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-blue-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  a:focus-visible { outline-offset: 3px; }
 }
-a:focus-visible { outline-offset: 3px; }
 ```
+
+Keep it inside `@layer base`, as `assets/color-tokens.css` does. Pasted outside a layer, the `border-radius: 2px` beats every `rounded-*` utility and squares each rounded control the moment it takes focus.
 
 The offset's gap of page colour makes the ring its own object, not a border; links get 3px so ragged inline text isn't crowded. `:focus-visible`, never `:focus`, so a mouse click leaves no ring. The dark value is brighter (`#3b82f6` vs `#006bff`): a blue with 4.5:1 on white has far less on near-black. **Any accent needs re-picking per theme, not reusing.**
 
